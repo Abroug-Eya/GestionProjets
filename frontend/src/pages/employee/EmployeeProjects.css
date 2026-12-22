@@ -1,0 +1,225 @@
+/* Styles propres à la page Projets.
+   Le reste (verre, sidebar, tuiles, cartes) vient de EmployeeDashboard.css */
+
+.gd-grid.pj-grid { grid-template-rows: auto minmax(0, 1fr); }
+.pj-listtile { padding-top: 16px; }
+
+/* ================= CARTES PROJET ================= */
+
+.pj-cards {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  align-content: start;
+  gap: 12px;
+  min-height: 0;
+  padding: 2px 6px 4px 2px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.3) transparent;
+}
+
+.pj-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px;
+  background: rgba(255,255,255,.06);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s, box-shadow .2s;
+}
+.pj-card:hover { background: rgba(255,255,255,.11); transform: translateY(-2px); }
+.pj-card:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.pj-card.on {
+  border-color: rgba(143,176,255,.8);
+  background: rgba(91,140,245,.16);
+  box-shadow: 0 0 0 1px rgba(143,176,255,.35), 0 14px 30px rgba(0,0,0,.25);
+}
+
+.pj-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pj-card-head b { font: 700 18px/1.2 'Fraunces', Georgia, serif; letter-spacing: -.2px; }
+
+.pj-st {
+  flex-shrink: 0;
+  padding: 4px 11px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.14);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pj-st.doing { background: rgba(91,140,245,.8); }
+.pj-st.done { background: var(--lime); color: #20260a; }
+.pj-st.late { background: rgba(255,178,92,.9); color: #2c1700; }
+
+.pj-desc {
+  display: -webkit-box;
+  min-height: 2.8em;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.pj-chef {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.pj-prog { display: flex; align-items: center; gap: 12px; }
+.pj-prog .gd-seg { flex: 1; height: 18px; }
+.pj-prog b { min-width: 40px; font: 700 18px 'Fraunces', Georgia, serif; text-align: right; }
+
+.pj-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 600;
+}
+.pj-meta > span { display: inline-flex; align-items: center; gap: 6px; }
+.pj-meta .mine { color: #cfe0ff; }
+.pj-meta .late { color: var(--amber); }
+
+/* ================= AVATARS ================= */
+
+.pj-avs { display: flex; align-items: center; }
+
+.pj-av {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 2px solid rgba(60,48,40,.9);
+  border-radius: 50%;
+  color: #1d1a17;
+  font: 700 11px 'Instrument Sans', sans-serif;
+}
+.pj-avs .pj-av + .pj-av, .pj-avs .pj-av + .pj-more { margin-left: -8px; }
+.pj-av.me { box-shadow: 0 0 0 2px var(--blue); }
+
+.pj-more {
+  display: inline-grid;
+  place-items: center;
+  height: 30px;
+  min-width: 30px;
+  padding: 0 7px;
+  border: 2px solid rgba(60,48,40,.9);
+  border-radius: 30px;
+  background: rgba(255,255,255,.2);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pj-empty { grid-column: 1 / -1; }
+
+/* ================= CARTES DE DROITE ================= */
+
+.pj-clip {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pj-team {
+  display: grid;
+  gap: 6px;
+  max-height: 200px;
+  margin: 4px 0 0;
+  padding: 0 4px 0 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.3) transparent;
+}
+.pj-team li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.07);
+}
+.pj-team-txt { flex: 1; min-width: 0; }
+.pj-team-txt b { display: block; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.pj-team-txt small { color: var(--ink-3); font-size: 11.5px; }
+.pj-you {
+  padding: 2px 9px;
+  border-radius: 20px;
+  background: var(--blue);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.pj-mytasks {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 6px;
+  min-height: 0;
+  margin: 4px 0 12px;
+  padding: 0 4px 0 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.3) transparent;
+}
+.pj-mytasks button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 14px;
+  background: rgba(255,255,255,.07);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s;
+}
+.pj-mytasks button:hover { background: rgba(255,255,255,.15); }
+.pj-mytasks button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.pj-mytasks b { display: block; font-size: 13px; }
+.pj-mytasks small { color: var(--ink-3); font-size: 11.5px; }
+
+.pj-open { margin-top: auto; flex-shrink: 0; }
+.gd-card.grow .pj-mytasks + .pj-open,
+.gd-card.grow > .gd-first-title + .pj-open { margin-top: auto; }
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1180px) {
+  .gd-grid.pj-grid { grid-template-rows: auto; }
+  .pj-listtile { max-height: 640px; }
+}
+
+@media (max-width: 820px) {
+  .gd-grid.pj-grid { grid-template-columns: minmax(0, 1fr); }
+  .pj-cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj-card { transition: none; }
+  .pj-card:hover { transform: none; }
+}

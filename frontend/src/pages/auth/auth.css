@@ -1,0 +1,168 @@
+/* Page inscription / connexion — style « glassy login form »
+   Toutes les classes commencent par "au-" : aucun conflit avec index.css */
+
+.au{
+  position:relative;
+  isolation:isolate;
+  min-height:100vh;
+  width:100%;
+  display:grid;
+  place-items:center;
+  padding:32px 16px;
+  background:#050506;
+  color:#fff;
+  font-family:Inter,system-ui,sans-serif;
+  overflow:hidden;
+}
+.au h1,.au h2{font-family:inherit;margin:0}
+.au-shards{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.au::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.7) 100%);
+}
+.au-sr{
+  position:absolute;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;
+}
+
+/* Carte en verre */
+.au-glass{
+  position:relative;
+  width:min(940px,100%);
+  min-height:610px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-radius:28px;
+  overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 60%,rgba(255,255,255,.11));
+  backdrop-filter:blur(22px) saturate(130%);
+  -webkit-backdrop-filter:blur(22px) saturate(130%);
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 40px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.25);
+  animation:au-in .8s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes au-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* Ligne de séparation en diagonale */
+.au-glass::after{
+  content:"";position:absolute;left:50%;top:-5%;bottom:-5%;width:1px;
+  background:linear-gradient(to bottom,transparent,rgba(255,255,255,.4),transparent);
+  transform:rotate(3deg);pointer-events:none;z-index:3;
+}
+
+/* Formulaires : un par moitié, un seul visible */
+.au-form{
+  grid-row:1;
+  display:flex;flex-direction:column;justify-content:center;gap:16px;
+  padding:44px 46px;
+  opacity:0;visibility:hidden;
+  transition:opacity .45s ease,visibility 0s linear .45s;
+}
+.au-form-login{grid-column:1}
+.au-form-register{grid-column:2}
+.au-form.on{
+  opacity:1;visibility:visible;
+  transition:opacity .5s ease .3s,visibility 0s;
+}
+.au-form h1{font-size:28px;font-weight:700;letter-spacing:-.3px}
+
+/* Choix du rôle */
+.au-seg{
+  display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:99px;
+  background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);
+}
+.au-seg button{
+  height:34px;border:0;border-radius:99px;background:transparent;
+  color:rgba(255,255,255,.82);font:600 13px Inter,sans-serif;cursor:pointer;
+  transition:background .2s,color .2s;
+}
+.au-seg button.on{background:#fff;color:#111}
+
+/* Champs */
+.au-field{display:flex;flex-direction:column;gap:4px}
+.au-box{
+  display:flex;align-items:center;gap:10px;padding:8px 2px;
+  border-bottom:1px solid rgba(255,255,255,.4);
+  transition:border-color .2s,box-shadow .2s;
+}
+.au-box svg{flex:none;opacity:.85}
+.au-box:focus-within{border-color:#fff;box-shadow:0 1px 0 0 #fff}
+.au-box.has-error{border-color:#ffb4a2}
+.au-box input{
+  flex:1;min-width:0;height:30px;border:0;outline:none;background:transparent;
+  color:#fff;font:500 14px Inter,sans-serif;
+}
+.au-box input::placeholder{color:rgba(255,255,255,.64)}
+.au-box input:-webkit-autofill{
+  -webkit-text-fill-color:#fff;transition:background-color 99999s ease-in-out 0s;
+}
+.au-eye{
+  flex:none;width:30px;height:30px;border:0;border-radius:50%;background:transparent;
+  color:#fff;display:grid;place-items:center;cursor:pointer;
+}
+.au-eye:hover{background:rgba(255,255,255,.14)}
+.au-eye:focus-visible,.au-link:focus-visible,.au-seg button:focus-visible,
+.au-submit:focus-visible,.au-ghost:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.au-err{font-size:12px;font-weight:600;color:#ffb4a2}
+
+/* Boutons et liens */
+.au-submit{
+  height:48px;margin-top:6px;border-radius:99px;
+  border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.15);
+  color:#fff;font:700 14px Inter,sans-serif;cursor:pointer;
+  transition:background .2s,transform .2s;
+}
+.au-submit:hover{background:rgba(255,255,255,.28);transform:scale(1.02)}
+.au-alt{margin:2px 0 0;text-align:center;font-size:13px;color:rgba(255,255,255,.75)}
+.au-link{
+  padding:0;border:0;background:none;color:#fff;
+  font:700 13px Inter,sans-serif;text-decoration:underline;cursor:pointer;
+}
+
+/* Panneau coulissant */
+.au-overlay{
+  position:absolute;top:0;bottom:0;left:0;width:50%;z-index:2;
+  display:grid;align-items:center;
+  background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  transition:transform .75s cubic-bezier(.65,0,.35,1);
+}
+.is-login .au-overlay{transform:translateX(100%)}
+.au-ov-text{
+  grid-area:1/1;padding:0 46px;
+  opacity:0;visibility:hidden;
+  transition:opacity .4s ease,visibility 0s linear .4s;
+}
+.au-ov-text.on{opacity:1;visibility:visible;transition:opacity .5s ease .35s,visibility 0s}
+.au-ov-text h2{
+  font-size:clamp(28px,3.4vw,38px);font-weight:800;line-height:1.05;
+  text-transform:uppercase;letter-spacing:-.5px;margin-bottom:14px;
+}
+.au-ov-text p{max-width:270px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.78);margin:0 0 22px}
+.au-ghost{
+  height:42px;padding:0 22px;border-radius:99px;
+  border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);
+  color:#fff;font:700 13px Inter,sans-serif;cursor:pointer;
+  transition:background .2s,transform .2s;
+}
+.au-ghost:hover{background:rgba(255,255,255,.22);transform:scale(1.04)}
+
+/* Mobile : un seul formulaire visible, on bascule avec le lien du bas */
+@media(max-width:820px){
+  .au-glass{display:block;min-height:0}
+  .au-glass::after,.au-overlay{display:none}
+  .au-form{display:none;padding:36px 24px}
+  .au-form.on{display:flex;opacity:1;visibility:visible}
+}
+@media(prefers-reduced-motion:reduce){
+  .au-glass{animation:none}
+  .au-form,.au-form.on,.au-overlay,.au-ov-text,.au-ov-text.on,
+  .au-submit,.au-ghost,.au-seg button{transition:none}
+}
+
+/* Message d'erreur du formulaire (compte existant, identifiants incorrects…) et état « en cours » */
+.au-form-error{
+  margin:0;padding:10px 14px;border-radius:14px;
+  background:rgba(255,180,162,.14);border:1px solid rgba(255,180,162,.5);
+  color:#ffd2c7;font-size:13px;font-weight:600;
+}
+.au-submit:disabled{opacity:.6;cursor:wait;transform:none}

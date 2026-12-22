@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Python virtual environments & cache
+venv/
+.venv/
+AI/venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build outputs, logs & coverage
+dist/
+dist-ssr/
+coverage/
+*.log
+*.local
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+# Generated data & uploads
+AI/data/
+backend/uploads/
+
+# Local password helper scripts
+backend/src/checkPassword.js
+backend/src/hashPassword.js
+backend/src/resetAllPasswords.js
